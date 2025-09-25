@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodolfo Alves da Silva - Currículo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .name {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.3em;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+        .section:nth-child(5) { animation-delay: 1.0s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+
+        .summary {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            position: relative;
+        }
+
+        .experience-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3498db, #2980b9);
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .company {
+            font-size: 1.1em;
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .period {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .job-description {
+            margin-top: 15px;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .job-description li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-size: 0.8em;
+        }
+
+        .education-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .degree {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .institution {
+            color: #e74c3c;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skills-category {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-top: 4px solid #3498db;
+        }
+
+        .skills-category h4 {
+            font-size: 1.2em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 10px 15px;
+            margin: 8px 0;
+            border-radius: 20px;
+            display: inline-block;
+            margin-right: 10px;
+            border: 2px solid #ecf0f1;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .skill-item:hover {
+            border-color: #3498db;
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .projects-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .project-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #27ae60;
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+
+            .header {
+                padding: 30px 20px;
+            }
+
+            .name {
+                font-size: 2em;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .job-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">RODOLFO ALVES DA SILVA</h1>
+                <p class="title">ANALISTA DE PCP / ANALISTA DE DADOS</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>rodolforaul2018@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(81) 979134704</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Jaboatão dos Guararapes, PE</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn Profile</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h2 class="section-title">Resumo Profissional</h2>
+                <div class="summary">
+                    Profissional com 15 anos de experiência em logística, especializado em Planejamento e Controle da Produção (PCP) nos últimos 6 anos. Possui sólida trajetória de crescimento profissional, evoluindo de Auxiliar Administrativo a Líder de PCP. Formado em Logística com perfil analítico e forte capacidade de resolução de problemas.
+                    <br><br>
+                    Domina ferramentas avançadas de análise de dados e automação de processos, incluindo Python, SQL, Pentaho PDI, Apache Hop, Looker Studio e Power BI. Aplicou conhecimentos em estatística para otimização de processos produtivos e tomada de decisão baseada em dados. Atuou como Key User na implantação do sistema WMS, contribuindo diretamente para o sucesso do projeto e integração com as operações logísticas.
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Experiência Profissional</h2>
+                
+                <div class="experience-item">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">Líder de PCP</div>
+                            <div class="company">PJ NEBLINA</div>
+                        </div>
+                        <div class="period">03/2020 - Presente</div>
+                    </div>
+                    
+                    <div class="job-description">
+                        <h4 style="color: #2c3e50; margin-bottom: 10px;">Responsabilidades Principais:</h4>
+                        <ul>
+                            <li>Elaboração e acompanhamento do plano mestre de produção (PMP)</li>
+                            <li>Definição de prioridades de produção com base na demanda, capacidade e recursos disponíveis</li>
+                            <li>Monitoramento do andamento das ordens de produção</li>
+                            <li>Garantia do cumprimento de prazos e metas estabelecidas</li>
+                            <li>Liderança e desenvolvimento da equipe de PCP</li>
+                            <li>Interface com setores de compras, estoque, logística, qualidade e comercial</li>
+                            <li>Acompanhamento de KPIs de produção (eficiência, produtividade, lead time, nível de serviço)</li>
+                            <li>Controle de níveis de estoque de matéria-prima e produtos acabados</li>
+                            <li>Participação em projetos de melhoria contínua e implantação de sistemas (WMS, ERP, MES)</li>
+                        </ul>
+                        
+                        <div class="projects-section">
+                            <h4 style="color: #27ae60; margin-bottom: 15px;">Projetos Desenvolvidos:</h4>
+                            
+                            <div class="project-item">
+                                <div class="project-title">Automatização de Relatórios Operacionais</div>
+                                <p>Criação de dashboards em Power BI e Looker Studio para acompanhamento de KPIs de produção, estoque e logística. Redução significativa do tempo de geração de relatórios manuais utilizando Python e SQL.</p>
+                            </div>
+                            
+                            <div class="project-item">
+                                <div class="project-title">Integração de Sistemas</div>
+                                <p>Projetos de integração entre ERP e ferramentas de BI/ETL (Pentaho PDI / Apache Hop). Padronização de dados para facilitar análise e tomada de decisão.</p>
+                            </div>
+                            
+                            <div class="project-item">
+                                <div class="project-title">Análise Estatística para Otimização</div>
+                                <p>Aplicação de técnicas estatísticas para identificação de gargalos produtivos. Estudos de capacidade produtiva e balanceamento de linha.</p>
+                            </div>
+                            
+                            <div class="project-item">
+                                <div class="project-title">Implantação de Indicadores de Desempenho</div>
+                                <p>Definição e acompanhamento de indicadores como OTIF, lead time, eficiência produtiva e acuracidade de estoque.</p>
+                            </div>
+                            
+                            <div class="project-item">
+                                <div class="project-title">Projeto de Redução de Custos</div>
+                                <p>Identificação de desperdícios e implementação de ações corretivas que resultaram em economia significativa de recursos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Formação Acadêmica</h2>
+                
+                <div class="education-item">
+                    <div class="degree">Logística Supply Chain</div>
+                    <div class="institution">Faculdade Boa Viagem</div>
+                    <div class="period">05/2017 - 12/2019</div>
+                </div>
+                
+                <div class="education-item">
+                    <div class="degree">Cursos Complementares</div>
+                    <div class="institution">Programação e Análise de Dados</div>
+                    <div class="period">01/2022 - 04/2025</div>
+                    <ul style="margin-top: 10px; list-style: none;">
+                        <li>• Programação com Python</li>
+                        <li>• Python para Análise de Dados</li>
+                        <li>• SQL para Análise de Dados</li>
+                        <li>• Criação de Dashboard com Looker Studio</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Competências</h2>
+                
+                <div class="skills-container">
+                    <div class="skills-category">
+                        <h4><i class="fas fa-code" style="margin-right: 8px; color: #3498db;"></i>Habilidades Técnicas</h4>
+                        <div class="skill-item">Python</div>
+                        <div class="skill-item">SQL</div>
+                        <div class="skill-item">Power BI</div>
+                        <div class="skill-item">Looker Studio</div>
+                        <div class="skill-item">Pentaho PDI</div>
+                        <div class="skill-item">Apache Hop</div>
+                        <div class="skill-item">WMS</div>
+                        <div class="skill-item">ERP</div>
+                        <div class="skill-item">MES</div>
+                        <div class="skill-item">Análise Estatística</div>
+                        <div class="skill-item">ETL</div>
+                        <div class="skill-item">Dashboard</div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h4><i class="fas fa-cogs" style="margin-right: 8px; color: #e74c3c;"></i>Especialidades</h4>
+                        <div class="skill-item">Planejamento e Controle da Produção (PCP)</div>
+                        <div class="skill-item">Gestão de Indicadores</div>
+                        <div class="skill-item">Ferramentas de BI</div>
+                        <div class="skill-item">Visualização de Dados</div>
+                        <div class="skill-item">Integração de Dados</div>
+                        <div class="skill-item">Gestão de Sistemas Logísticos</div>
+                        <div class="skill-item">Otimização de Processos</div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h4><i class="fas fa-users" style="margin-right: 8px; color: #27ae60;"></i>Soft Skills</h4>
+                        <div class="skill-item">Liderança</div>
+                        <div class="skill-item">Comunicação</div>
+                        <div class="skill-item">Trabalho em Equipe</div>
+                        <div class="skill-item">Resolução de Problemas</div>
+                        <div class="skill-item">Análise Crítica</div>
+                        <div class="skill-item">Tomada de Decisão</div>
+                        <div class="skill-item">Gestão de Projetos</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button class="print-button" onclick="window.print()">
+        <i class="fas fa-print"></i> Imprimir
+    </button>
+
+    <script>
+        // Adiciona animações suaves ao scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Adiciona interatividade aos itens de habilidades
+        document.querySelectorAll('.skill-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    item.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
+
